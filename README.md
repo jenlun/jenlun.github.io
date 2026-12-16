@@ -1,4 +1,5 @@
-jenlun.github.io
-================
+# jenlun.github.io
 
-Homepage Jens Lundberg
+Homepage for Jens Lundberg's music software: <https://jenlun.github.io/>
+
+A single static page (`index.html`) served by GitHub Pages, no build step.
