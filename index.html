@@ -115,8 +115,6 @@
   --dos-bg: #0000aa;
   --dos-text: #ffff55;
   --step-on: #d40000;
-  --step-beat: #a8a8a8;
-  --play-head: #ffff00;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -139,8 +137,6 @@
     --dos-bg: #000066;
     --dos-text: #ffff55;
     --step-on: #ff3b5c;
-    --step-beat: #3a3f4d;
-    --play-head: #ffe14d;
     color-scheme: dark;
   }
 }
@@ -163,8 +159,6 @@
   --dos-bg: #000066;
   --dos-text: #ffff55;
   --step-on: #ff3b5c;
-  --step-beat: #3a3f4d;
-  --play-head: #ffe14d;
   color-scheme: dark;
 }
 
@@ -260,20 +254,7 @@ img { max-width: 100%; height: auto; display: block; }
 .marquee b { color: var(--step-on); }
 @keyframes scroll { to { transform: translateX(-100%); } }
 
-/* ---------- drum machine ---------- */
-.tr { display: grid; gap: 4px; }
-.tr-row { display: grid; grid-template-columns: 42px repeat(16, minmax(0, 1fr)); gap: 3px; align-items: center; }
-.tr-row label, .tr-row .lbl { font: 18px/1 "VT323", monospace; }
-.step {
-  aspect-ratio: 1; min-height: 14px; padding: 0; border: 0; cursor: pointer;
-  background: var(--face);
-}
-.step.q { background: color-mix(in srgb, var(--face) 80%, var(--step-beat)); }
-.step[aria-pressed="true"] { background: var(--step-on); }
-.step.now { outline: 2px solid var(--play-head); outline-offset: -2px; }
-.tr-ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; font-size: 13px; }
-.tr-ctl input[type=range] { width: 110px; accent-color: var(--title-a); }
-.lcd { background: #1a2a12; color: #9cff6a; font: 22px/1 "VT323", monospace; padding: 4px 8px; min-width: 64px; text-align: right; }
+ background: #1a2a12; color: #9cff6a; font: 22px/1 "VT323", monospace; padding: 4px 8px; min-width: 64px; text-align: right; }
 
 /* ---------- section heading ---------- */
 .sect { display: flex; align-items: center; gap: 12px; margin: 40px 0 16px; color: #fff; }
@@ -294,6 +275,7 @@ img { max-width: 100%; height: auto; display: block; }
 .chip { font: 17px/1 "VT323", monospace; padding: 3px 7px; background: var(--well); }
 .shot { background: var(--well); padding: 4px; }
 .feature { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
+.feature.rev { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
 .feature .col { display: flex; flex-direction: column; gap: 12px; }
 .new {
   display: inline-block; font: 700 11px/1 Tahoma, sans-serif; background: var(--step-on); color: #fff;
@@ -301,6 +283,17 @@ img { max-width: 100%; height: auto; display: block; }
   animation: blink 1.2s steps(1) infinite;
 }
 .pkicon { width: 64px; height: 64px; flex: none; display: grid; place-items: center; background: var(--well); }
+
+/* ---------- featured ---------- */
+.featured { display: flex; flex-direction: column; gap: 20px; }
+.featured .proj h3 { font-size: 40px; }
+.featured .proj .tagline { font-size: 17px; }
+.pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 12px; background: var(--well); }
+.pad { aspect-ratio: 1; display: grid; place-items: end start; padding: 6px; font: 16px/1 "VT323", monospace; color: var(--muted); }
+.pad.hot { background: var(--step-on); color: #fff; }
+.sfm-art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.sfm-art img { width: 112px; height: 112px; }
+.sfm-art .pads { width: 100%; max-width: 340px; }
 
 /* ---------- about ---------- */
 .notepad { background: var(--well); padding: 12px 14px; font: 19px/1.35 "VT323", ui-monospace, monospace; white-space: pre-wrap; margin: 0; }
@@ -321,11 +314,10 @@ img { max-width: 100%; height: auto; display: block; }
 .footnote a { color: var(--accent); }
 
 @media (max-width: 820px) {
-  .hero, .feature { grid-template-columns: minmax(0, 1fr); }
+  .hero, .feature, .feature.rev { grid-template-columns: minmax(0, 1fr); }
   .task { display: none; }
 }
 @media (max-width: 420px) {
-  .tr-row { grid-template-columns: 34px repeat(16, minmax(0, 1fr)); gap: 2px; }
   .menubar span:nth-child(n+4) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -348,60 +340,17 @@ img { max-width: 100%; height: auto; display: block; }
 
 <main class="wrap">
 
-  <!-- ===== HERO ===== -->
-  <section class="hero" aria-labelledby="hello">
-    <div class="win raised">
-      <div class="titlebar"><svg width="16" height="16" aria-hidden="true"><use href="#i-note"/></svg><span class="ttl">C:\JENLUN\HOME.EXE</span><span class="ctrls" aria-hidden="true"><span class="raised">_</span><span class="raised">□</span><span class="raised">×</span></span></div>
-      <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>MIDI</span><span>Help</span></div>
-      <div class="winbody">
-        <h1 id="hello">Jens Lundberg</h1>
-        <p class="lede">I make music, and I write software to help me make music. <strong>With gear from the 90s, usually.</strong></p>
-        <p style="margin:0">This is where my small apps and tools live: MIDI sequencers, file converters, drum players and sample tools for macOS, mostly written in Rust, C++ and Python. All of them are on GitHub.</p>
-        <div class="dos sunken" aria-label="Terminal">
-          <div>C:\&gt; <span class="w">dir \music</span></div>
-          <div>SPG-REMK  APP  &nbsp;MIDI sequencer</div>
-          <div>CW2DAW   &nbsp;EXE  &nbsp;Cakewalk rescue</div>
-          <div>SFM-PLAY  AU   &nbsp;Drum instrument</div>
-          <div>DT-SOUND  PY   &nbsp;Digitakt banks</div>
-          <div>ROLLTAKE  APP  &nbsp;Always-on recorder</div>
-          <div>C:\&gt; <span class="cur">_</span></div>
-        </div>
-        <div class="btns">
-          <a class="btn raised default" href="#projects">View projects</a>
-          <a class="btn raised" href="https://github.com/jenlun">github.com/jenlun</a>
-        </div>
-      </div>
-      <div class="statusbar"><span class="sunken">Stockholm, Sweden</span><span class="sunken">Ready</span></div>
-    </div>
+  <!-- ===== FEATURED ===== -->
+  <div class="marquee sunken" aria-label="News">
+    <span>★ NEW: <b>SPG Remake v0.2.1</b> is out (16 Dec 2026) ★ <b>cw2daw v0.1.1</b>: rescue your 90s Cakewalk songs ★ Best viewed in any browser at any resolution ★</span>
+  </div>
 
-    <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
-      <div class="win raised">
-        <div class="titlebar"><svg width="16" height="16" aria-hidden="true"><use href="#i-box"/></svg><span class="ttl">BEATBOX.EXE: 16-step drum machine</span><span class="ctrls" aria-hidden="true"><span class="raised">_</span><span class="raised">□</span><span class="raised">×</span></span></div>
-        <div class="winbody" style="gap:8px">
-          <p style="margin:0;font-size:13px">Click the steps, then press Play. Sounds are synthesized in your browser.</p>
-          <div class="tr" id="tr" role="group" aria-label="Step sequencer"></div>
-          <div class="tr-ctl">
-            <button class="btn raised default" id="play" type="button" aria-pressed="false">▶ Play</button>
-            <button class="btn raised" id="clear" type="button">Clear</button>
-            <label for="bpm">Tempo</label>
-            <input id="bpm" type="range" min="70" max="170" value="104">
-            <span class="lcd sunken" id="bpmv" aria-live="off">104</span>
-          </div>
-        </div>
-      </div>
-      <div class="marquee sunken" aria-label="News">
-        <span>★ NEW: <b>SPG Remake v0.2.1</b> is out (16 Dec 2026) ★ <b>cw2daw v0.1.1</b>: rescue your 90s Cakewalk songs ★ Best viewed in any browser at any resolution ★</span>
-      </div>
-    </div>
-  </section>
+  <div class="sect" id="featured"><h2>Featured</h2><hr></div>
 
-  <!-- ===== PROJECTS ===== -->
-  <div class="sect" id="projects"><h2>Projects</h2><hr></div>
-
-  <div class="grid">
+  <div class="featured">
 
     <!-- SPG Remake -->
-    <article class="win raised wide proj" id="spg-remake">
+    <article class="win raised proj" id="spg-remake">
       <div class="titlebar"><svg width="16" height="16" aria-hidden="true"><use href="#i-dos"/></svg><span class="ttl">SPG Remake: MIDI sequencer for macOS</span><span class="ctrls" aria-hidden="true"><span class="raised">_</span><span class="raised">□</span><span class="raised">×</span></span></div>
       <div class="winbody feature">
         <div class="col">
@@ -428,6 +377,44 @@ img { max-width: 100%; height: auto; display: block; }
       <div class="statusbar"><span class="sunken">Unofficial remake. Not affiliated with Voyetra.</span><span class="sunken">v0.2.1</span></div>
     </article>
 
+    <!-- SFM Player -->
+    <article class="win raised proj" id="sfm-player">
+      <div class="titlebar"><svg width="16" height="16" aria-hidden="true"><use href="#i-pads"/></svg><span class="ttl">SFM Player: drum instrument &amp; Audio Unit</span><span class="ctrls" aria-hidden="true"><span class="raised">_</span><span class="raised">□</span><span class="raised">×</span></span></div>
+      <div class="winbody feature rev">
+        <div class="col">
+          <h3>SFM Player</h3>
+          <p class="tagline">A drum instrument for Samples From Mars kits.</p>
+          <p>Point it at your sample packs, browse them by cover art, and play the 16 pads with the mouse, the computer keyboard or MIDI. Build your own kits by dragging individual hits onto pads.</p>
+          <ul>
+            <li>Standalone app and Audio Unit for your DAW</li>
+            <li>Pack browser built for large libraries, with type-to-filter</li>
+            <li>Reads SFZ key order, or sorts pads kick → snare → hats → FX</li>
+          </ul>
+          <div class="chips"><span class="chip sunken">C++</span><span class="chip sunken">JUCE</span><span class="chip sunken">Audio Unit</span><span class="chip sunken">macOS</span></div>
+          <div class="btns">
+            <a class="btn raised default" href="https://github.com/jenlun/sfm-player">Source &amp; install</a>
+          </div>
+        </div>
+        <div class="col sfm-art">
+          <img src="img/sfm-player.png" width="256" height="256" alt="SFM Player app icon" loading="lazy">
+          <div class="pads sunken" aria-hidden="true">
+            <span class="pad raised hot">KICK</span><span class="pad raised">SNR</span><span class="pad raised">CLAP</span><span class="pad raised hot">CH</span>
+            <span class="pad raised">OH</span><span class="pad raised">TOM1</span><span class="pad raised">TOM2</span><span class="pad raised">RIM</span>
+            <span class="pad raised">CYM</span><span class="pad raised hot">SHK</span><span class="pad raised">PERC</span><span class="pad raised">FX1</span>
+            <span class="pad raised">FX2</span><span class="pad raised">FX3</span><span class="pad raised">FX4</span><span class="pad raised">FX5</span>
+          </div>
+        </div>
+      </div>
+      <div class="statusbar"><span class="sunken">Bring your own samples</span><span class="sunken">AU</span></div>
+    </article>
+
+  </div>
+
+  <!-- ===== MORE PROJECTS ===== -->
+  <div class="sect" id="projects"><h2>More projects</h2><hr></div>
+
+  <div class="grid">
+
     <!-- cw2daw -->
     <article class="win raised proj" id="cw2daw">
       <div class="titlebar"><svg width="16" height="16" aria-hidden="true"><use href="#i-disk"/></svg><span class="ttl">cw2daw.exe</span><span class="ctrls" aria-hidden="true"><span class="raised">_</span><span class="raised">□</span><span class="raised">×</span></span></div>
@@ -448,24 +435,6 @@ img { max-width: 100%; height: auto; display: block; }
       <div class="statusbar"><span class="sunken">.wrk → .dawproject + .mid</span><span class="sunken">v0.1.1</span></div>
     </article>
 
-    <!-- SFM Player -->
-    <article class="win raised proj" id="sfm-player">
-      <div class="titlebar"><svg width="16" height="16" aria-hidden="true"><use href="#i-pads"/></svg><span class="ttl">SFM Player.component</span><span class="ctrls" aria-hidden="true"><span class="raised">_</span><span class="raised">□</span><span class="raised">×</span></span></div>
-      <div class="winbody">
-        <div class="head"><img src="img/sfm-player.png" width="64" height="64" alt="SFM Player app icon" loading="lazy"><div><h3>SFM Player</h3><p class="tagline">A drum instrument for Samples From Mars kits.</p></div></div>
-        <p>Point it at your sample packs, browse them by cover art, and play the 16 pads with the mouse, the computer keyboard or MIDI. Build your own kits by dragging individual hits onto pads.</p>
-        <ul>
-          <li>Standalone app and Audio Unit for your DAW</li>
-          <li>Pack browser built for large libraries, with type-to-filter</li>
-          <li>Reads SFZ key order, or sorts pads kick → snare → hats → FX</li>
-        </ul>
-        <div class="chips"><span class="chip sunken">C++</span><span class="chip sunken">JUCE</span><span class="chip sunken">Audio Unit</span><span class="chip sunken">macOS</span></div>
-        <div class="btns">
-          <a class="btn raised default" href="https://github.com/jenlun/sfm-player">Source &amp; install</a>
-        </div>
-      </div>
-      <div class="statusbar"><span class="sunken">Bring your own samples</span><span class="sunken">AU</span></div>
-    </article>
 
     <!-- Digitakt -->
     <article class="win raised proj" id="digitakt">
@@ -506,12 +475,41 @@ img { max-width: 100%; height: auto; display: block; }
       <div class="statusbar"><span class="sunken">● REC</span><span class="sunken">WAV</span></div>
     </article>
 
+  </div>
+
+  <!-- ===== ABOUT ===== -->
+  <div class="sect" id="about"><h2>About me</h2><hr></div>
+
+  <section class="hero" aria-labelledby="hello">
+    <div class="win raised">
+      <div class="titlebar"><svg width="16" height="16" aria-hidden="true"><use href="#i-note"/></svg><span class="ttl">C:\JENLUN\HOME.EXE</span><span class="ctrls" aria-hidden="true"><span class="raised">_</span><span class="raised">□</span><span class="raised">×</span></span></div>
+      <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>MIDI</span><span>Help</span></div>
+      <div class="winbody">
+        <h1 id="hello">Jens Lundberg</h1>
+        <p class="lede">I make music, and I write software to help me make music. <strong>With gear from the 90s, usually.</strong></p>
+        <p style="margin:0">This is where my small apps and tools live: MIDI sequencers, file converters, drum players and sample tools for macOS, mostly written in Rust, C++ and Python. All of them are on GitHub.</p>
+        <div class="dos sunken" aria-label="Terminal">
+          <div>C:\&gt; <span class="w">dir \music</span></div>
+          <div>SPG-REMK  APP  &nbsp;MIDI sequencer</div>
+          <div>CW2DAW   &nbsp;EXE  &nbsp;Cakewalk rescue</div>
+          <div>SFM-PLAY  AU   &nbsp;Drum instrument</div>
+          <div>DT-SOUND  PY   &nbsp;Digitakt banks</div>
+          <div>ROLLTAKE  APP  &nbsp;Always-on recorder</div>
+          <div>C:\&gt; <span class="cur">_</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn raised default" href="#featured">View projects</a>
+          <a class="btn raised" href="https://github.com/jenlun">github.com/jenlun</a>
+        </div>
+      </div>
+      <div class="statusbar"><span class="sunken">Stockholm, Sweden</span><span class="sunken">Ready</span></div>
+    </div>
+
     <!-- About -->
-    <article class="win raised proj" id="about">
+    <article class="win raised proj" id="readme">
       <div class="titlebar"><svg width="16" height="16" aria-hidden="true"><use href="#i-txt"/></svg><span class="ttl">README.TXT - Notepad</span><span class="ctrls" aria-hidden="true"><span class="raised">_</span><span class="raised">□</span><span class="raised">×</span></span></div>
       <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
       <div class="winbody">
-<h3 class="visually-hidden" style="position:absolute;left:-9999px">About</h3>
 <pre class="notepad sunken">ABOUT THIS PAGE
 ===============
 
@@ -529,8 +527,7 @@ bug? Open an issue on GitHub.
         <div class="btns"><a class="btn raised default" href="https://github.com/jenlun?tab=repositories">All repositories</a></div>
       </div>
     </article>
-
-  </div>
+  </section>
 
   <p class="footnote">Made with Notepad energy · Hosted on <a href="https://github.com/jenlun/jenlun.github.io">GitHub Pages</a> · © 2026 Jens Lundberg</p>
 </main>
@@ -539,10 +536,11 @@ bug? Open an issue on GitHub.
   <a class="btn raised start" href="https://github.com/jenlun"><svg width="16" height="16" aria-hidden="true"><use href="#i-note"/></svg>Start</a>
   <div class="task">
     <a class="btn raised" href="#spg-remake">SPG Remake</a>
-    <a class="btn raised" href="#cw2daw">cw2daw</a>
     <a class="btn raised" href="#sfm-player">SFM Player</a>
+    <a class="btn raised" href="#cw2daw">cw2daw</a>
     <a class="btn raised" href="#digitakt">Digitakt</a>
     <a class="btn raised" href="#rolling-takes">Rolling Takes</a>
+    <a class="btn raised" href="#about">About</a>
   </div>
   <div class="tray sunken">
     <button class="theme-btn" id="theme" type="button" aria-label="Toggle light or dark theme">◐</button>
@@ -569,127 +567,6 @@ bug? Open an issue on GitHub.
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
   });
 
-  // ---- drum machine ----
-  var voices = ['BD', 'SD', 'HH', 'CP'];
-  var names = { BD: 'Kick', SD: 'Snare', HH: 'Hi-hat', CP: 'Clap' };
-  var preset = {
-    BD: '1000001000100000',
-    SD: '0000100000001000',
-    HH: '1010101010101011',
-    CP: '0000000000001001'
-  };
-  var pattern = {};
-  var grid = document.getElementById('tr');
-  var cells = [];
-  voices.forEach(function (v) {
-    pattern[v] = preset[v].split('').map(Number);
-    var row = document.createElement('div');
-    row.className = 'tr-row';
-    var lbl = document.createElement('span');
-    lbl.className = 'lbl'; lbl.textContent = v; lbl.title = names[v];
-    row.appendChild(lbl);
-    for (var i = 0; i < 16; i++) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'step raised' + (i % 4 === 0 ? ' q' : '');
-      b.setAttribute('aria-label', names[v] + ' step ' + (i + 1));
-      b.setAttribute('aria-pressed', pattern[v][i] ? 'true' : 'false');
-      (function (v, i, b) {
-        b.addEventListener('click', function () {
-          pattern[v][i] ^= 1;
-          b.setAttribute('aria-pressed', pattern[v][i] ? 'true' : 'false');
-          if (pattern[v][i]) { ensureCtx(); play(v, ctx.currentTime); }
-        });
-      })(v, i, b);
-      cells[i] = cells[i] || [];
-      cells[i].push(b);
-      row.appendChild(b);
-    }
-    grid.appendChild(row);
-  });
-
-  var ctx, noiseBuf, master;
-  function ensureCtx() {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination);
-    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-    var d = noiseBuf.getChannelData(0);
-    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  }
-  function noise(t, dur, type, freq, gain, q) {
-    var src = ctx.createBufferSource(); src.buffer = noiseBuf;
-    var f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; if (q) f.Q.value = q;
-    var g = ctx.createGain();
-    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    src.connect(f); f.connect(g); g.connect(master);
-    src.start(t); src.stop(t + dur + 0.02);
-  }
-  function play(v, t) {
-    if (v === 'BD') {
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
-      g.gain.setValueAtTime(1, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
-      o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.5);
-    } else if (v === 'SD') {
-      noise(t, 0.18, 'highpass', 1200, 0.6);
-      var o2 = ctx.createOscillator(), g2 = ctx.createGain();
-      o2.type = 'triangle'; o2.frequency.setValueAtTime(220, t);
-      g2.gain.setValueAtTime(0.5, t); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-      o2.connect(g2); g2.connect(master); o2.start(t); o2.stop(t + 0.12);
-    } else if (v === 'HH') {
-      noise(t, 0.05, 'highpass', 7000, 0.35);
-    } else if (v === 'CP') {
-      for (var k = 0; k < 3; k++) noise(t + k * 0.012, 0.03, 'bandpass', 1500, 0.5, 1.2);
-      noise(t + 0.036, 0.16, 'bandpass', 1500, 0.5, 1.2);
-    }
-  }
-
-  var bpmIn = document.getElementById('bpm'), bpmV = document.getElementById('bpmv');
-  bpmIn.addEventListener('input', function () { bpmV.textContent = bpmIn.value; });
-
-  var playing = false, step = 0, nextT = 0, timer = null, uiQueue = [];
-  function schedule() {
-    var stepDur = 60 / bpmIn.value / 4;
-    while (nextT < ctx.currentTime + 0.1) {
-      var swing = step % 2 ? stepDur * 0.08 : 0;
-      voices.forEach(function (v) { if (pattern[v][step]) play(v, nextT + swing); });
-      uiQueue.push({ s: step, t: nextT });
-      nextT += stepDur; step = (step + 1) % 16;
-    }
-  }
-  var lastLit = -1;
-  function draw() {
-    if (!playing) return;
-    while (uiQueue.length && uiQueue[0].t <= ctx.currentTime) {
-      var s = uiQueue.shift().s;
-      if (lastLit >= 0) cells[lastLit].forEach(function (c) { c.classList.remove('now'); });
-      cells[s].forEach(function (c) { c.classList.add('now'); });
-      lastLit = s;
-    }
-    requestAnimationFrame(draw);
-  }
-  var playBtn = document.getElementById('play');
-  playBtn.addEventListener('click', function () {
-    ensureCtx();
-    playing = !playing;
-    playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    playBtn.textContent = playing ? '■ Stop' : '▶ Play';
-    if (playing) {
-      step = 0; nextT = ctx.currentTime + 0.05; uiQueue = [];
-      timer = setInterval(schedule, 25); schedule(); draw();
-    } else {
-      clearInterval(timer);
-      if (lastLit >= 0) cells[lastLit].forEach(function (c) { c.classList.remove('now'); });
-      lastLit = -1;
-    }
-  });
-  document.getElementById('clear').addEventListener('click', function () {
-    voices.forEach(function (v, r) {
-      pattern[v] = pattern[v].map(function () { return 0; });
-      for (var i = 0; i < 16; i++) cells[i][r].setAttribute('aria-pressed', 'false');
-    });
-  });
 })();
 </script>
 </body>
