@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Music software for MIDI, DAWs and drum machines</title>
-<meta name="description" content="Free music-making tools by Jens Lundberg: SPG Remake (a Sequencer Plus Gold MIDI sequencer for macOS), cw2daw (convert Cakewalk .wrk/.bun to DAWproject and MIDI), SFM Player (drum Audio Unit), a Digitakt sound bank builder and Rolling Takes.">
+<meta name="description" content="Free music-making tools by Jens Lundberg: SPG Remake (a Sequencer Plus Gold MIDI sequencer for macOS), cw2daw (convert Cakewalk .wrk/.bun to DAWproject and MIDI), SFM Player (drum Audio Unit), a Digitakt sound bank builder, sample-CD and Samples From Mars converters for the E-mu E6400 and Akai S6000, AKWF sampler banks and Rolling Takes.">
 <meta name="author" content="Jens Lundberg">
-<meta name="keywords" content="MIDI sequencer, macOS, Sequencer Plus Gold, Voyetra, Cakewalk converter, wrk to dawproject, DAWproject, Bitwig, Cubase, Elektron Digitakt, dtsnd, Samples From Mars, Audio Unit, JUCE, Rust, music production tools, 90s music gear">
+<meta name="keywords" content="MIDI sequencer, macOS, Sequencer Plus Gold, Voyetra, Cakewalk converter, wrk to dawproject, DAWproject, Bitwig, Cubase, Elektron Digitakt, dtsnd, Samples From Mars, Audio Unit, E-mu E6400, EOS, E4B, Akai S6000, AKP, sample CD, ZuluSCSI, AKWF, single-cycle waveforms, JUCE, Rust, music production tools, 90s music gear">
 <meta name="google-site-verification" content="cLlBlxlbx1moH8pv6ZoYJc7OaSg-MSk10HPEcjfH1iU" />
 <link rel="canonical" href="https://jenlun.github.io/">
 <meta name="theme-color" content="#008080">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jenlun.github.io/">
 <meta property="og:title" content="Music software">
-<meta property="og:description" content="Small apps and tools for making music, often with gear from the 90s: a DOS-style MIDI sequencer, a Cakewalk project converter, a drum Audio Unit and Digitakt tools.">
+<meta property="og:description" content="Small apps and tools for making music, often with gear from the 90s: a DOS-style MIDI sequencer, a Cakewalk project converter, a drum Audio Unit, Digitakt tools and sample converters for E-mu and Akai samplers.">
 <meta property="og:image" content="https://jenlun.github.io/img/spg-remake.png">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -81,6 +81,33 @@
       "url": "https://github.com/jenlun/digitakt_sfm",
       "author": {"@id": "https://jenlun.github.io/#me"},
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "sfm2samp",
+      "description": "Builds compact E-mu EOS (E4B) and Akai S5000/S6000 (AKP) programs and SCSI disk images from Samples From Mars melodic packs.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS, Linux",
+      "url": "https://github.com/jenlun/sfm_to_samplers",
+      "author": {"@id": "https://jenlun.github.io/#me"},
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "isosamp",
+      "description": "Reorganises Akai, E-mu, Roland and other sample CDs and floppies into E-mu E6400 Ultra and Akai S6000 hard-disk images, grouped by category.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS, Linux",
+      "url": "https://github.com/jenlun/iso_to_samplers",
+      "author": {"@id": "https://jenlun.github.io/#me"},
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "Dataset",
+      "name": "AKWF for the E-mu E6400 and Akai S6000",
+      "description": "The 4,358 Adventure Kid single-cycle waveforms as E-mu E6400 banks and Akai S6000 programs, with a printable catalogue and ZuluSCSI disk images.",
+      "url": "https://github.com/jenlun/akwf-samplers",
+      "creator": {"@id": "https://jenlun.github.io/#me"}
     },
     {
       "@type": "SoftwareApplication",
@@ -335,6 +362,8 @@ img { max-width: 100%; height: auto; display: block; }
   <symbol id="i-pads" viewBox="0 0 16 16"><rect width="16" height="16" fill="#222"/><g fill="#f60"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/></g><rect x="9" y="9" width="5" height="5" fill="#ff0"/></symbol>
   <symbol id="i-box" viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" fill="#c0c0c0" stroke="#000"/><circle cx="5" cy="8" r="2" fill="#000"/><g fill="#f40"><rect x="9" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/></g><g fill="#888"><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/></g></symbol>
   <symbol id="i-rec" viewBox="0 0 16 16"><rect width="16" height="16" fill="#111"/><circle cx="8" cy="8" r="4.5" fill="#e00"/></symbol>
+  <symbol id="i-hdd" viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="9" fill="#c0c0c0" stroke="#000"/><rect x="3" y="6" width="7" height="2" fill="#000080"/><rect x="3" y="9" width="7" height="2" fill="#808080"/><rect x="12" y="10" width="2" height="1" fill="#0c0"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 16 16"><rect width="16" height="16" fill="#000"/><path d="M1 8c2-6 4-6 5 0s3 6 4 0 4-6 5 0" stroke="#0f0" fill="none" stroke-width="1.5"/></symbol>
   <symbol id="i-txt" viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#000"/><path d="M5 6h6M5 8h6M5 10h6M5 12h4" stroke="#000080"/></symbol>
 </svg>
 
@@ -455,6 +484,64 @@ img { max-width: 100%; height: auto; display: block; }
       <div class="statusbar"><span class="sunken">Digitakt OS 1.54</span><span class="sunken">.dtsnd</span></div>
     </article>
 
+    <!-- sfm2samp -->
+    <article class="win raised proj" id="sfm2samp">
+      <div class="titlebar"><svg width="16" height="16" aria-hidden="true"><use href="#i-hdd"/></svg><span class="ttl">SFM2SAMP</span><span class="ctrls" aria-hidden="true"><span class="raised">_</span><span class="raised">□</span><span class="raised">×</span></span></div>
+      <div class="winbody">
+        <div class="head"><span class="pkicon sunken"><svg width="44" height="44" aria-hidden="true"><use href="#i-hdd"/></svg></span><div><h3>sfm2samp</h3><p class="tagline">Samples From Mars → E-mu &amp; Akai samplers.</p></div></div>
+        <p>Turns the melodic Samples From Mars packs (synths, keys, sampler packs) into small, fast-loading programs for 128 MB hardware samplers, on disk images for ZuluSCSI or SCSI2SD.</p>
+        <ul>
+          <li><strong>E-mu EOS</strong> (E6400 Ultra, E4XT…): <code>.E4B</code> banks on EMU-fs or FAT disks</li>
+          <li><strong>Akai S5000/S6000</strong>: <code>.AKP</code> programs on FAT16 disks</li>
+          <li>Keeps every preset under 10 MB, and prints a catalogue with pack art</li>
+        </ul>
+        <div class="chips"><span class="chip sunken">Python</span><span class="chip sunken">E-mu EOS</span><span class="chip sunken">Akai</span><span class="chip sunken">ZuluSCSI</span></div>
+        <div class="btns">
+          <a class="btn raised default" href="https://github.com/jenlun/sfm_to_samplers">Source on GitHub</a>
+        </div>
+      </div>
+      <div class="statusbar"><span class="sunken">.E4B + .AKP</span><span class="sunken">Bring your own samples</span></div>
+    </article>
+
+    <!-- isosamp -->
+    <article class="win raised proj" id="isosamp">
+      <div class="titlebar"><svg width="16" height="16" aria-hidden="true"><use href="#i-disk"/></svg><span class="ttl">ISOSAMP</span><span class="ctrls" aria-hidden="true"><span class="raised">_</span><span class="raised">□</span><span class="raised">×</span></span></div>
+      <div class="winbody">
+        <div class="head"><span class="pkicon sunken"><svg width="44" height="44" aria-hidden="true"><use href="#i-disk"/></svg></span><div><h3>isosamp</h3><p class="tagline">Sample CDs, sorted by category.</p></div></div>
+        <p>Reorganises old sample CDs and floppies into hard-disk images for the E-mu E6400 Ultra and the Akai S6000. Both samplers get every disc: Akai CDs become E-mu banks and E-mu CDs become Akai programs.</p>
+        <ul>
+          <li>Reads Akai S1000/S3000, E-mu EOS and Emulator III CDs, and Roland S-700 CDs</li>
+          <li>Also Emulator X and Emulator II banks, and Akai S900/S1000 floppy images</li>
+          <li>Browse <em>Strings</em> or <em>Bass</em>, not partitions A–M and volumes</li>
+        </ul>
+        <div class="chips"><span class="chip sunken">Python</span><span class="chip sunken">E-mu</span><span class="chip sunken">Akai</span><span class="chip sunken">Roland</span></div>
+        <div class="btns">
+          <a class="btn raised default" href="https://github.com/jenlun/iso_to_samplers">Source on GitHub</a>
+        </div>
+      </div>
+      <div class="statusbar"><span class="sunken">.iso → .hda</span><span class="sunken">E6400 · S6000</span></div>
+    </article>
+
+    <!-- AKWF -->
+    <article class="win raised proj" id="akwf">
+      <div class="titlebar"><svg width="16" height="16" aria-hidden="true"><use href="#i-wave"/></svg><span class="ttl">AKWF.HDA</span><span class="ctrls" aria-hidden="true"><span class="raised">_</span><span class="raised">□</span><span class="raised">×</span></span></div>
+      <div class="winbody">
+        <div class="head"><span class="pkicon sunken"><svg width="44" height="44" aria-hidden="true"><use href="#i-wave"/></svg></span><div><h3>AKWF for E-mu &amp; Akai</h3><p class="tagline">4,358 single cycles, ready to play.</p></div></div>
+        <p>The Adventure Kid Waveforms as playable presets for the E-mu E6400 Ultra (69 banks) and the Akai S6000 (one program per waveform). Each one is a starting point for a new sound, with a filter, envelopes and vibrato set up for its kind of wave.</p>
+        <ul>
+          <li>Eight band-limited copies per wave, so the top of the keyboard stays clean</li>
+          <li>Ready-made disk images for ZuluSCSI and SCSI2SD</li>
+          <li>Printable catalogue that draws every waveform</li>
+        </ul>
+        <div class="chips"><span class="chip sunken">E4B</span><span class="chip sunken">AKP</span><span class="chip sunken">Free download</span></div>
+        <div class="btns">
+          <a class="btn raised default" href="https://github.com/jenlun/akwf-samplers/releases/latest">⬇ Download</a>
+          <a class="btn raised" href="https://github.com/jenlun/akwf-samplers">Banks &amp; catalogue</a>
+        </div>
+      </div>
+      <div class="statusbar"><span class="sunken">4,358 waves</span><span class="sunken">v1.0</span></div>
+    </article>
+
     <!-- Rolling Takes -->
     <article class="win raised proj" id="rolling-takes">
       <div class="titlebar"><svg width="16" height="16" aria-hidden="true"><use href="#i-rec"/></svg><span class="ttl">Rolling Takes</span><span class="ctrls" aria-hidden="true"><span class="raised">_</span><span class="raised">□</span><span class="raised">×</span></span></div>
@@ -486,13 +573,16 @@ img { max-width: 100%; height: auto; display: block; }
       <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>MIDI</span><span>Help</span></div>
       <div class="winbody">
         <p class="lede">I make music, and I write software to help me make music. <strong>With gear from the 90s, usually.</strong></p>
-        <p style="margin:0">This is where my small apps and tools live: MIDI sequencers, file converters, drum players and sample tools for macOS, mostly written in Rust, C++ and Python. All of them are on GitHub.</p>
+        <p style="margin:0">This is where my small apps and tools live: MIDI sequencers, file converters, drum players and sample tools for macOS and old hardware samplers, mostly written in Rust, C++ and Python. All of them are on GitHub.</p>
         <div class="dos sunken" aria-label="Terminal">
           <div>C:\&gt; <span class="w">dir \music</span></div>
           <div>SPG-REMK  APP  &nbsp;MIDI sequencer</div>
           <div>CW2DAW   &nbsp;EXE  &nbsp;Cakewalk rescue</div>
           <div>SFM-PLAY  AU   &nbsp;Drum instrument</div>
           <div>DT-SOUND  PY   &nbsp;Digitakt banks</div>
+          <div>SFM2SAMP  PY   &nbsp;SFM → E-mu/Akai</div>
+          <div>ISOSAMP   PY   &nbsp;Sample CD sorter</div>
+          <div>AKWF      HDA  &nbsp;Waveform banks</div>
           <div>ROLLTAKE  APP  &nbsp;Always-on recorder</div>
           <div>C:\&gt; <span class="cur">_</span></div>
         </div>
@@ -516,7 +606,8 @@ Most of these tools started as a
 fix for something in my own studio:
 a sequencer I missed, songs stuck
 in old file formats, samples that
-needed to get onto a drum machine.
+needed to get onto a drum machine
+or an old SCSI sampler.
 
 They're free and open source
 (except Rolling Takes). Found a
@@ -538,6 +629,9 @@ bug? Open an issue on GitHub.
     <a class="btn raised" href="#sfm-player">SFM Player</a>
     <a class="btn raised" href="#cw2daw">cw2daw</a>
     <a class="btn raised" href="#digitakt">Digitakt</a>
+    <a class="btn raised" href="#sfm2samp">sfm2samp</a>
+    <a class="btn raised" href="#isosamp">isosamp</a>
+    <a class="btn raised" href="#akwf">AKWF</a>
     <a class="btn raised" href="#rolling-takes">Rolling Takes</a>
     <a class="btn raised" href="#about">About</a>
   </div>
